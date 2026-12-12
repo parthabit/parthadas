@@ -73,6 +73,10 @@ Changing your admin password: sign in at `/admin`, then in the Supabase
 dashboard go to Authentication → Users → your email → "Send password
 reset" (or reset it directly there).
 
+Password reset links: in Supabase, add `https://parthadas.dev/admin` and
+`http://localhost:5173/admin` to Authentication → URL Configuration →
+Redirect URLs. Set `VITE_SITE_URL` to the deployed site URL when needed.
+
 ## How to update things
 
 Everything below can be edited either in `src/data/` (for personal info,

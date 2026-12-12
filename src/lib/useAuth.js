@@ -54,8 +54,10 @@ export function useAuth() {
 
   const resetPassword = useCallback(async (email) => {
     if (!supabase) return { error: { message: "Backend not configured." } };
+    const siteUrl = import.meta.env.VITE_SITE_URL ||
+      (import.meta.env.PROD ? "https://parthadas.dev" : window.location.origin);
     const { error } = await supabase.auth.resetPasswordForEmail(email, {
-      redirectTo: `${window.location.origin}/admin?reset=true`,
+      redirectTo: `${siteUrl.replace(/\/$/, "")}/admin?reset=true`,
     });
     return { error };
   }, []);
