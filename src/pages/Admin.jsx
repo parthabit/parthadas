@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { LogOut, ArrowLeft } from "lucide-react";
+import { LogOut, ArrowLeft, KeyRound } from "lucide-react";
 import { Link } from "react-router-dom";
 import useAuth from "../lib/useAuth";
 import useProjects from "../lib/useProjects";
@@ -23,6 +23,7 @@ export default function Admin() {
   } = useAuth();
   const { projects, source, loading: projectsLoading, refresh } = useProjects();
   const [editing, setEditing] = useState(null); // null | "new" | project object
+  const [changingPassword, setChangingPassword] = useState(false);
 
   useEffect(() => {
     document.title = `Admin — ${portfolioConfig.name}`;
@@ -59,6 +60,15 @@ export default function Admin() {
     return <AdminLogin onSignIn={signIn} onResetPassword={resetPassword} />;
   }
 
+  if (changingPassword) {
+    return (
+      <PasswordReset
+        onUpdatePassword={updatePassword}
+        onCancel={() => setChangingPassword(false)}
+      />
+    );
+  }
+
   return (
     <div className="pt-28 pb-24 min-h-screen">
       <div className="mx-auto max-w-5xl px-4 sm:px-6">
@@ -77,13 +87,22 @@ export default function Admin() {
               signed in as {user.email} · source: {source}
             </p>
           </div>
-          <button
-            type="button"
-            onClick={signOut}
-            className="hairline inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm text-fog-400 hover:text-paper-50 transition-colors"
-          >
-            <LogOut size={14} /> Sign out
-          </button>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setChangingPassword(true)}
+              className="hairline inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm text-fog-400 hover:text-paper-50 transition-colors"
+            >
+              <KeyRound size={14} /> Change password
+            </button>
+            <button
+              type="button"
+              onClick={signOut}
+              className="hairline inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm text-fog-400 hover:text-paper-50 transition-colors"
+            >
+              <LogOut size={14} /> Sign out
+            </button>
+          </div>
         </div>
 
         {projectsLoading ? (
