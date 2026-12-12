@@ -6,11 +6,21 @@ import useProjects from "../lib/useProjects";
 import { supabase } from "../lib/supabaseClient";
 import portfolioConfig from "../data/portfolio";
 import AdminLogin from "../components/admin/AdminLogin";
+import PasswordReset from "../components/admin/PasswordReset";
 import ProjectList from "../components/admin/ProjectList";
 import ProjectEditor from "../components/admin/ProjectEditor";
 
 export default function Admin() {
-  const { user, loading: authLoading, signIn, signOut } = useAuth();
+  const {
+    user,
+    loading: authLoading,
+    recovering,
+    signIn,
+    signOut,
+    resetPassword,
+    updatePassword,
+    cancelRecovery,
+  } = useAuth();
   const { projects, source, loading: projectsLoading, refresh } = useProjects();
   const [editing, setEditing] = useState(null); // null | "new" | project object
 
@@ -36,8 +46,17 @@ export default function Admin() {
 
   if (authLoading) return null;
 
+  if (recovering) {
+    return (
+      <PasswordReset
+        onUpdatePassword={updatePassword}
+        onCancel={cancelRecovery}
+      />
+    );
+  }
+
   if (!user) {
-    return <AdminLogin onSignIn={signIn} />;
+    return <AdminLogin onSignIn={signIn} onResetPassword={resetPassword} />;
   }
 
   return (

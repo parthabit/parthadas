@@ -6,6 +6,7 @@ const AUTH_TIMEOUT_MS = 8000;
 export function useAuth() {
   const [session, setSession] = useState(null);
   const [loading, setLoading] = useState(Boolean(supabase));
+  const [recovering, setRecovering] = useState(false);
 
   useEffect(() => {
     if (!supabase) {
@@ -28,7 +29,10 @@ export function useAuth() {
       setLoading(false);
     });
 
-    const { data: listener } = supabase.auth.onAuthStateChange((_event, s) => {
+    const { data: listener } = supabase.auth.onAuthStateChange((event, s) => {
+      if (event === "PASSWORD_RECOVERY") {
+        setRecovering(true);
+      }
       setSession(s);
     });
     return () => {
@@ -48,7 +52,37 @@ export function useAuth() {
     await supabase.auth.signOut();
   }, []);
 
-  return { session, user: session?.user || null, loading, signIn, signOut };
+  const resetPassword = useCallback(async (email) => {
+    if (!supabase) return { error: { message: "Backend not configured." } };
+    const { error } = await supabase.auth.resetPasswordForEmail(email, {
+      redirectTo: `${window.location.origin}/admin?reset=true`,
+    });
+    return { error };
+  }, []);
+
+  const updatePassword = useCallback(async (password) => {
+    if (!supabase) return { error: { message: "Backend not configured." } };
+    const { error } = await supabase.auth.updateUser({ password });
+    if (!error) setRecovering(false);
+    return { error };
+  }, []);
+
+  const cancelRecovery = useCallback(async () => {
+    setRecovering(false);
+    if (supabase) await supabase.auth.signOut();
+  }, []);
+
+  return {
+    session,
+    user: session?.user || null,
+    loading,
+    recovering,
+    signIn,
+    signOut,
+    resetPassword,
+    updatePassword,
+    cancelRecovery,
+  };
 }
 
 export default useAuth;
