@@ -20,12 +20,12 @@ export const education = [
 
 export const experience = [
   {
-    id: "collegedunia-web-dev",
-    title: "Web Development Intern",
-    place: "Collegedunia",
-    period: "Oct 2025 — Jan 2026",
+    id: "codealpha-full-stack-intern",
+    title: "Full Stack Development Intern",
+    place: "CodeAlpha",
+    period: "Oct 20, 2026 — Nov 20, 2026",
     description:
-      "Worked on a live web development project, contributing to responsive frontend development using HTML and CSS. Collaborated with the team to improve website layout, usability, and gained practical exposure to real-world development workflows.",
+      "Built Tidepool, a full-stack social media platform using Django, SQLite, and JavaScript, with registration and login, profiles, image posts, likes, comments, follow/unfollow, a Following feed, search, notifications, and instant updates through fetch() endpoints. Secured the platform with CSRF protection, server-side ownership checks, and validated image uploads (type, size, and content), and added 14 automated tests plus Docker and Render/Railway deployment configs. Built Haat Store, a full-stack e-commerce platform.",
   },
 ];
 
