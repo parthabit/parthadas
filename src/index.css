@@ -8,6 +8,43 @@
   background: linear-gradient(135deg, #c4b5fd 0%, #8b5cf6 32%, #7c2ff0 68%, #9333ea 100%);
 }
 
+.skill-wheel-glow {
+  display: none;
+  pointer-events: none;
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  opacity: 0.2;
+}
+
+.skill-wheel-glow-purple {
+  width: 380px;
+  height: 380px;
+  left: 8%;
+  top: 18%;
+  background: #9333ea;
+}
+
+.skill-wheel-glow-blue {
+  width: 340px;
+  height: 340px;
+  right: 12%;
+  top: 8%;
+  background: #5b8cff;
+}
+
+.skill-wheel-glow-orange {
+  width: 300px;
+  height: 300px;
+  left: 42%;
+  bottom: -24%;
+  background: #d97706;
+}
+
+html.dark .skill-wheel-glow {
+  display: block;
+}
+
 .skill-wheel-next:focus-visible {
   outline: 3px solid rgb(var(--paper-50));
   outline-offset: 5px;
