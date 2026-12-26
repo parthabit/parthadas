@@ -1,7 +1,7 @@
 import SEO from "../components/SEO";
 import Hero from "../components/Hero";
 import About from "../components/About";
-import Skills from "../components/Skills";
+import SkillWheel from "../components/SkillWheel";
 import ProjectsSection from "../components/ProjectsSection";
 import GithubSection from "../components/GithubSection";
 import EducationSection from "../components/EducationSection";
@@ -13,7 +13,7 @@ export default function Home() {
       <SEO path="/" />
       <Hero />
       <About />
-      <Skills />
+      <SkillWheel />
       <ProjectsSection />
       <GithubSection />
       <EducationSection />

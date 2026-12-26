@@ -88,7 +88,7 @@ export default function Navbar({ activeSection, themeMode, onCycleTheme }) {
             <a
               href={portfolioConfig.resume}
               download
-              className="ml-1 inline-flex items-center gap-1.5 rounded-lg bg-signal-500 px-3.5 py-2 text-[13px] font-medium text-ink-950 hover:bg-signal-400 transition-colors"
+              className="skill-resume-button ml-1 inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-[13px] font-medium text-white shadow-[0_8px_24px_rgba(124,47,240,0.18)] transition-all hover:-translate-y-0.5"
             >
               <FileDown size={14} /> Resume
             </a>
@@ -155,7 +155,7 @@ export default function Navbar({ activeSection, themeMode, onCycleTheme }) {
               <a
                 href={portfolioConfig.resume}
                 download
-                className="mt-2 inline-flex items-center gap-1.5 rounded-lg bg-signal-500 px-3.5 py-2.5 text-sm font-medium text-ink-950"
+                className="skill-resume-button mt-2 inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2.5 text-sm font-medium text-white"
               >
                 <FileDown size={14} /> Download Resume
               </a>

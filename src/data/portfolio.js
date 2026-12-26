@@ -7,6 +7,7 @@
 export const portfolioConfig = {
   name: "Partha Das",
   initials: "PD",
+  profileImage: "/images/profile.jpg",
 
   email: "parthadas.connect@gmail.com",
   phone: "+91 8100313027",

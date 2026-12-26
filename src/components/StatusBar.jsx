@@ -4,7 +4,7 @@ import { Terminal as TerminalIcon, Command } from "lucide-react";
 const SECTION_LABELS = {
   home: "hero.jsx",
   about: "about.jsx",
-  skills: "skills.jsx",
+  skills: "SkillWheel.jsx",
   projects: "projects.jsx",
   education: "education.jsx",
   contact: "contact.jsx",

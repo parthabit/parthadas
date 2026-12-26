@@ -12,10 +12,10 @@ export const skillCategories = [
     label: "Programming",
     eyebrow: "01",
     skills: [
-      { name: "Python" },
-      { name: "Java" },
-      { name: "C" },
-      { name: "JavaScript" },
+      { name: "Python", category: "Programming", description: "Building practical tools and data-driven applications.", icon: "python" },
+      { name: "Java", category: "Programming", description: "Creating reliable object-oriented software.", icon: "java" },
+      { name: "C", category: "Programming", description: "Writing efficient low-level and systems code.", icon: "c" },
+      { name: "JavaScript", category: "Programming", description: "Adding interactive and dynamic product experiences.", icon: "javascript" },
     ],
   },
   {
@@ -23,11 +23,11 @@ export const skillCategories = [
     label: "Web Development",
     eyebrow: "02",
     skills: [
-      { name: "HTML" },
-      { name: "CSS" },
-      { name: "JavaScript" },
-      { name: "React" },
-      { name: "Node.js" },
+      { name: "HTML", category: "Web Development", description: "Structuring accessible, semantic web experiences.", icon: "html5" },
+      { name: "CSS", category: "Web Development", description: "Crafting responsive and polished interfaces.", icon: "css3" },
+      { name: "JavaScript", category: "Web Development", description: "Adding interactive and dynamic product experiences.", icon: "javascript" },
+      { name: "React", category: "Web Development", description: "Building component-based modern interfaces.", icon: "react" },
+      { name: "Node.js", category: "Web Development", description: "Developing scalable server-side applications.", icon: "nodejs" },
     ],
   },
   {
@@ -35,9 +35,9 @@ export const skillCategories = [
     label: "AI / ML",
     eyebrow: "03",
     skills: [
-      { name: "Python" },
-      { name: "Machine Learning" },
-      { name: "AI Application Development" },
+      { name: "Python", category: "AI / ML", description: "Building practical tools and data-driven applications.", icon: "python" },
+      { name: "Machine Learning", cardLabel: "ML", category: "AI / ML", description: "Turning data into intelligent predictions.", icon: null },
+      { name: "AI Application Development", cardLabel: "AI Apps", category: "AI / ML", description: "Shipping useful AI-powered product features.", icon: null },
     ],
   },
   {
@@ -45,13 +45,25 @@ export const skillCategories = [
     label: "Tools",
     eyebrow: "04",
     skills: [
-      { name: "Git" },
-      { name: "GitHub" },
-      { name: "VS Code" },
-      { name: "Figma" },
-      { name: "Vercel" },
+      { name: "Git", category: "Tools", description: "Tracking and collaborating on code changes.", icon: "git" },
+      { name: "GitHub", category: "Tools", description: "Shipping and reviewing work collaboratively.", icon: "github" },
+      { name: "VS Code", category: "Tools", description: "Building and debugging in a focused workflow.", icon: "vscode" },
+      { name: "Figma", category: "Tools", description: "Prototyping clear and consistent interfaces.", icon: "figma" },
+      { name: "Vercel", category: "Tools", description: "Deploying fast, reliable web experiences.", icon: "vercel" },
     ],
   },
 ];
+
+export const uniqueSkills = Array.from(
+  skillCategories.flatMap((category) =>
+    category.skills.map((skill) => ({
+      ...skill,
+      category: skill.category || category.label,
+    })),
+  ).reduce((skills, skill) => {
+    if (!skills.has(skill.name)) skills.set(skill.name, skill);
+    return skills;
+  }, new Map()).values(),
+);
 
 export default skillCategories;

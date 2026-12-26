@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { X, TerminalSquare } from "lucide-react";
 import portfolioConfig from "../data/portfolio";
 import { projects } from "../data/projects";
-import skillCategories from "../data/skills";
+import { skillCategories, uniqueSkills } from "../data/skills";
 
 const HELP_TEXT = [
   "Available commands:",
@@ -41,10 +41,12 @@ function buildResponse(rawCommand, { onOpenLink }) {
   }
 
   if (command === "skills") {
-    return skillCategories.flatMap((cat) => [
-      `${cat.label}:`,
-      `  ${cat.skills.map((s) => s.name).join(", ")}`,
-    ]);
+    return [
+      "Skills:",
+      `  ${uniqueSkills.map((skill) => skill.name).join(", ")}`,
+      "",
+      ...skillCategories.map((cat) => `${cat.label}: ${cat.skills.map((skill) => skill.name).join(", ")}`),
+    ];
   }
 
   if (command === "github") {
